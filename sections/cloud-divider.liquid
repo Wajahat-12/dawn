@@ -1,0 +1,95 @@
+{{ 'section-cloud-divider.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .cloud-divider-{{ section.id }} {
+    background-color: {{ section.settings.above_color }};
+    padding-top: {{ section.settings.sky_height }}px;
+  }
+  .cloud-row--back-{{ section.id }} path {
+    fill: {{ section.settings.shadow_color }};
+  }
+  .cloud-row--front-{{ section.id }} path {
+    fill: {{ section.settings.below_color }};
+  }
+{%- endstyle -%}
+
+<div class="cloud-divider cloud-divider-{{ section.id }}">
+  <div class="cloud-divider__waves">
+
+    {%- comment -%} Shadow cloud layer — bumps offset 30px, shorter, peeking through front valleys {%- endcomment -%}
+    <svg
+      class="cloud-row cloud-row--back cloud-row--back-{{ section.id }}"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 1200 80"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <pattern id="cloud-back-{{ section.id }}" x="30" y="0" width="60" height="80" patternUnits="userSpaceOnUse">
+          <path d="M0,80 L0,58 a30,22 0 0,0 60,0 L60,80 Z"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="1200" height="80" fill="url(#cloud-back-{{ section.id }})"/>
+    </svg>
+
+    {%- comment -%} Main white cloud layer — taller bumps, full width {%- endcomment -%}
+    <svg
+      class="cloud-row cloud-row--front cloud-row--front-{{ section.id }}"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 1200 80"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <pattern id="cloud-front-{{ section.id }}" x="0" y="0" width="60" height="80" patternUnits="userSpaceOnUse">
+          <path d="M0,80 L0,50 a30,32 0 0,0 60,0 L60,80 Z"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="1200" height="80" fill="url(#cloud-front-{{ section.id }})"/>
+    </svg>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cloud Divider",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "above_color",
+      "label": "Color above clouds",
+      "default": "#cc0000"
+    },
+    {
+      "type": "color",
+      "id": "below_color",
+      "label": "Cloud color (below)",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "shadow_color",
+      "label": "Cloud shadow color",
+      "default": "#aaaaaa"
+    },
+    {
+      "type": "range",
+      "id": "sky_height",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Height above clouds",
+      "default": 20
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cloud Divider"
+    }
+  ]
+}
+{% endschema %}
